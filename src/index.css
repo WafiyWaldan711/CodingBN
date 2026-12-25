@@ -1,5 +1,9 @@
+/* Imports */
+@import "tailwindcss";
+/* src/index.css */
 @import "tailwindcss";
 
+/* Theme variables  */
 :root {
   --text: #6b6375;
   --text-h: #08060d;
@@ -52,12 +56,12 @@
   }
 }
 
-/* src/index.css */
-@import "tailwindcss";
-
+/* Base elements */
 body {
   margin: 0;
 }
+
+body { margin: 0; }
 
 #root {
   width: 100%;
@@ -124,6 +128,67 @@ code {
   border-radius: 4px;
 }
 
+/* Accessibility and motion */
+/* Additional styling */
+html { scroll-behavior: smooth; }
+body { overflow-x: clip; }
+
+:where(a, button, input, select, [tabindex]):focus-visible {
+  outline: 3px solid #38bdf8 !important;
+  outline-offset: 2px;
+}
+
+button, input, select, nav a { min-height: 44px; }
+nav a { display: inline-flex; align-items: center; }
+
+main h1, main h2, main h3 { color: inherit !important; }
+html.light header p { color: #0f172a !important; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  [class*="hover:"]:hover { translate: none !important; scale: none !important; }
+}
+
+/* Navigation and theme toggle */
+/* For Navbar.jsx Light Mode/Dark Mode */
+.pokenav { background: #222224; border-bottom: 4px solid #f7d02c; }
+html.light .pokenav { background: #dc0a2d; border-bottom-color: #222224; }
+
+.pokenav a, .pokenav button { color: #fff !important; }
+.pokenav a:hover, .pokenav button:hover { background: rgb(255 255 255 / 0.15); }
+
+.pokenav a.active { background: #f7d02c; color: #222224 !important; }
+html.light .pokenav a.active { background: #fff; color: #dc0a2d !important; }
+
+/* Pokedex Logo Styling */
+.pokedex-logo {
+  -webkit-text-stroke: 5px #2a75bb; 
+  paint-order: stroke fill;
+}
+
+html.light .pokedex-logo {
+  -webkit-text-stroke-color: #8c7103;
+}
+
+/* Animation for Light Mode/Dark Mode */
+@keyframes theme-spin {
+  from { transform: rotate(-180deg) scale(0.3); opacity: 0; }
+  to { transform: rotate(0) scale(1); opacity: 1; }
+}
+
+.theme-spin { animation: theme-spin 0.5s ease-out; }
+
+@media (prefers-reduced-motion: reduce) {
+  .theme-spin { animation: none; }
+}
+
+/* Page components */
+/* Next button on QuizPage */
+.quiz-next { background: #f7d02c; color: #222224; } 
+html.light .quiz-next { background: #2a75bb; color: #fff; } 
+
+/* ========== 7. Light mode overrides ========== */
 html.light .bg-slate-900 { background-color: #f1f5f9; }
 html.light .bg-slate-800,
 html.light input.bg-slate-800,
@@ -159,47 +224,21 @@ html.light p.border-amber-400:hover {
   color: #451a03;
 }
 
-/* Animation for Light Mode/Dark Mode */
-@keyframes theme-spin {
-  from { transform: rotate(-180deg) scale(0.3); opacity: 0; }
-  to { transform: rotate(0) scale(1); opacity: 1; }
+@layer base {
+  html.light .faq-page h1 {
+    color: #000 !important;
+  }
 }
 
-.theme-spin { animation: theme-spin 0.5s ease-out; }
-
-@media (prefers-reduced-motion: reduce) {
-  .theme-spin { animation: none; }
+/* Evolution Chain styling */
+html.light a.bg-slate-700 {
+  background-color: #f8fafc;
+  border-color: #cbd5e1;
+  color: #0f172a;
+  box-shadow: 0 2px 6px rgb(15 23 42 / 0.12);
 }
 
-/* For Navbar.jsx Light Mode/Dark Mode */
-body { margin: 0; }
-
-.pokenav { background: #222224; border-bottom: 4px solid #f7d02c; }
-html.light .pokenav { background: #dc0a2d; border-bottom-color: #222224; }
-
-.pokenav a, .pokenav button { color: #fff !important; }
-.pokenav a:hover, .pokenav button:hover { background: rgb(255 255 255 / 0.15); }
-
-.pokenav a.active { background: #f7d02c; color: #222224 !important; }
-html.light .pokenav a.active { background: #fff; color: #dc0a2d !important; }
-
-/* Additional styling */
-html { scroll-behavior: smooth; }
-body { overflow-x: clip; }
-
-:where(a, button, input, select, [tabindex]):focus-visible {
-  outline: 3px solid #38bdf8 !important;
-  outline-offset: 2px;
-}
-
-button, input, select, nav a { min-height: 44px; }
-nav a { display: inline-flex; align-items: center; }
-
-main h1, main h2, main h3 { color: inherit !important; }
-html.light header p { color: #0f172a !important; }
-
-@media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  *, *::before, *::after { animation: none !important; transition: none !important; }
-  [class*="hover:"]:hover { translate: none !important; scale: none !important; }
+html.light a.bg-slate-700[aria-current="page"] {
+  background-color: #fef2f2;
+  border-color: #dc0a2d;
 }

@@ -82,13 +82,27 @@ export default function QuizPage() {
   })
 
   if (done) {
+    const results = [
+      ['Score', `${score} / ${ROUNDS}`],
+      ['Accuracy', `${Math.round((score / ROUNDS) * 100)}%`],
+      ['Best streak', bestStreak],
+      ['Best score', `${Math.max(best, score)} / ${ROUNDS}`],
+    ]
+
     return (
-      <div className="mx-auto max-w-md space-y-3 text-center text-slate-200">
+      <div className="mx-auto max-w-md space-y-4 text-center text-slate-200">
         <h1 className="text-2xl font-bold">Results</h1>
-        <p>Score: {score} / {ROUNDS}</p>
-        <p>Accuracy: {Math.round((score / ROUNDS) * 100)}%</p>
-        <p>Best streak: {bestStreak}</p>
-        <p>Best score: {Math.max(best, score)} / {ROUNDS}</p>
+        <table className="w-full border-collapse text-left">
+          <caption className="sr-only">Quiz results</caption>
+          <tbody>
+            {results.map(([label, value]) => (
+              <tr key={label}>
+                <th scope="row" className="border border-slate-600 p-3 font-semibold">{label}</th>
+                <td className="border border-slate-600 p-3 text-right">{value}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
         <button type="button" className={`${button} bg-red-600`} onClick={() => setGame(newGame())}>
           Play again
         </button>
@@ -131,14 +145,16 @@ export default function QuizPage() {
         })}
       </div>
 
-      <p role="status" className="min-h-6 font-bold">
-    {picked !== null && (picked === round.answer.id ? 'Correct!' : `Wrong. It’s ${round.answer.name}.`)}
-    </p>
+      <div className="flex items-center justify-between gap-3">
+        <p role="status" className="min-w-0 text-left font-bold">
+          {picked !== null && (picked === round.answer.id ? 'Correct!' : `Wrong. It’s ${round.answer.name}.`)}
+        </p>
         {picked !== null && (
-    <button type="button" data-quiz className={`${button} bg-red-600`} onClick={next}>
-        {index === ROUNDS - 1 ? 'See results' : 'Next'} (Enter)
-    </button>
-    )}
+          <button type="button" data-quiz className="quiz-next shrink-0 rounded-lg px-4 py-3 font-semibold" onClick={next}>
+            {index === ROUNDS - 1 ? 'See results' : 'Next'} (Enter)
+          </button>
+        )}
+      </div>
     </div>
   )
 }
