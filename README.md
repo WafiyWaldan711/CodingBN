@@ -6,9 +6,9 @@ A React Pokédex for browsing, searching and comparing Pokémon, building a team
 
 ```bash
 npm install
-npm run dev      # development server
-npm run build    # production build
-npm run preview  # preview the build
+npm run dev
+npm run build
+npm run preview
 ```
 
 ## Routes
@@ -30,4 +30,4 @@ Live data comes from [PokéAPI](https://pokeapi.co), with artwork from the PokeA
 
 ## Live URL
 
-https://YOUR-PROJECT.vercel.app
+https://codingbn1-repository.vercel.app/

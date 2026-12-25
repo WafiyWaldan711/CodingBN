@@ -47,7 +47,6 @@ export default function TrainerNote({ roster }) {
       ? notes
       : notes.filter(note => note.pokemonId === Number(noteFilter));
 
-  // Only successful create, edit and delete actions call this
   function commitNotes(nextNotes) {
     setNotes(nextNotes);
     storeNotes(nextNotes);
@@ -100,7 +99,6 @@ export default function TrainerNote({ roster }) {
     const found = validate();
 
     if (Object.keys(found).length > 0) {
-      // Failed validation: draft, notes and storage stay as they were
       setErrors(found);
       return;
     }

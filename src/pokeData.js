@@ -77,7 +77,6 @@ export async function loadPage({ live, q, type, sort, page }) {
   return { items, total: list.length, pages, page: current }
 }
 
-// Sample data plus any live Pokémon the team or detail page needs
 export function useKnownPokemon(ids) {
   const [extra, setExtra] = useState({})
   const [failed, setFailed] = useState({})
