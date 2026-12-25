@@ -1,4 +1,4 @@
-## Test Cases
+## Acceptance Testing:
 
 | #   | Pass/Fail |
 | --- | --------- |
@@ -10,34 +10,28 @@
 | 6   | Pass      |
 | 7   | Pass      |
 | 8   | Pass      |
+| 9   | Pass      |
+| 10  | Pass      |
+| 11  | Pass      |
+| 12  | Pass      |
+| 13  | Pass      |
+| 14  | Pass      |
+| 15  | Pass      |
+| 16  | Pass      |
 
-## Demonstrations
-
-**Cancelled replacement (test 2):**
-
-- Team was Bulbasaur, Charmander, Squirtle. I filtered to Normal and tried to add Eevee.
-- All three members were offered as replacements, and Cancel kept the original three.
-- Result: Pass
-
-**Confirmed replacement (test 4):**
-
-- I tried to add Eevee again and clicked Replace Bulbasaur.
-- Eevee took Bulbasaur's slot, the team still had three members, and the captain was cleared.
-- Result: Pass
-
-**Restored team after reload (test 5):**
-
-- I made Squirtle captain, filtered to Fire and reloaded.
-- The same three members came back in the same order, and Squirtle was still captain.
-- Result: Pass
-
-## Other features still working
-
-- Search and type filters:
-  I searched for a name and chose a type. Only matching cards showed, the count updated, and Clear filters restored all eight. Result: Pass
-  ;
-- API details (Show details, Loading, Refresh facts):
-  I clicked Show details on a card. Height, weight and primary type loaded with Saved copy or Live and a last fetched time, and Refresh facts worked. Result: Pass
-
-- Trainer notes (add, edit, delete, reload):
-  I added, edited and deleted a note, then reloaded. The notes I kept were still there. Result: Pass
+1. The field guide loads 12 Pokémon with no console errors.
+2. Searching pika finds Pikachu. Clearing the search restores the full first page immediately.
+3. Selecting the Electric type returns only Electric Pokémon.
+4. Switching to the classroom sample shows 25 Pokémon and a clear sample notice.
+5. Blocking pokeapi.co in DevTools and reloading shows the sample fallback notice instead of a broken page.
+6. Adding a Pokémon updates the team count. Refreshing the page keeps the team.
+7. Adding a seventh Pokémon is blocked with a clear disabled state or message.
+8. Opening /#/pokemon/25 directly on Vercel loads Pikachu with stats, type matchups, evolution and training facts.
+9. A direct URL for a live Pokémon outside the sample, such as /#/pokemon/26, loads Raichu.
+10. The team builder updates coverage, shared weaknesses and average stats when a member changes.
+11. Compare updates the URL, highlights higher stats, swaps sides and stacks correctly on a phone.
+12. The quiz completes all eight rounds, reveals artwork after answering, and keeps the best score after a refresh.
+13. The theme toggle persists after a refresh.
+14. At 390px wide there is no horizontal scrolling and no clipped controls.
+15. Keyboard-only navigation reaches every control, and focus is always visible.
+16. The README includes setup steps, routes and the live URL.
